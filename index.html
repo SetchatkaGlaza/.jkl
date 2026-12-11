@@ -2,20 +2,102 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Eador Adrageron - Заставка входа</title>
+<title>Eador Adrageron - Login screen</title>
 <style>
+  @font-face { font-family: 'Kelly Slab'; src: url(fonts/KellySlab.ttf) format('truetype'); font-weight: 400; font-style: normal; }
   html, body { margin: 0; padding: 0; background: #000; }
-  body { width: 1280px; min-height: 720px; }
-  .splash { position: relative; width: 1280px; height: 720px; }
-  .splash img { position: absolute; display: block; }
-  .background { left: 0; top: 0; width: 1280px; height: 720px; }
-  .logo { left: 30px; top: 609px; width: 193px; height: 88px; }
+  body { width: 1280px; height: 720px; overflow: hidden; }
+  * { box-sizing: border-box; }
+  p { margin: 0; }
+  .abs { position: absolute; }
+  img { display: block; }
+
+  #Login-screen { position: relative; width: 1280px; height: 720px; overflow: hidden; font-family: 'Kelly Slab', serif; }
+  #Background { left: 0; top: 0; width: 1280px; height: 720px; }
+  #Logo { left: 30px; top: 609px; width: 193px; height: 88px; }
+
+  #Login-panel { left: 486px; top: 194px; width: 308px; height: 332px; }
+  #Panel-stone { left: 0; top: 0; width: 308px; height: 332px; }
+  #Panel-frame { left: 0; top: 0; width: 308px; height: 332px; }
+
+  #Title { left: 83px; top: 0; width: 143px; height: 18px; }
+  #Title-plate { left: 0; top: 0; width: 143px; height: 18px; }
+  #Title-text { left: 0; top: 0; width: 143px; height: 18px; display: flex; align-items: center; justify-content: center;
+    font-size: 9.5px; line-height: 1; letter-spacing: .1em; color: #2b1606; white-space: nowrap; }
+
+  #Tabs { left: 37px; top: 40px; width: 234px; height: 22px; }
+  #Tab-login { left: 0; top: 0; width: 117px; height: 18px; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; line-height: 1; letter-spacing: .07em; color: #f1e5c9; text-shadow: 0 1px 1px #000; white-space: nowrap; }
+  #Tab-register { left: 117px; top: 0; width: 117px; height: 18px; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; line-height: 1; letter-spacing: .07em; color: #b8945e; text-shadow: 0 1px 1px #000; white-space: nowrap; }
+  #Tab-line-active { left: 0; top: 19px; width: 117px; height: 2px; background: #d2b06c; }
+  #Tab-line { left: 117px; top: 20px; width: 117px; height: 1px; background: #5e4426; }
+
+  .label { font-size: 10.5px; line-height: 1; letter-spacing: .07em; color: #cfae73; text-shadow: 0 1px 1px #000; white-space: nowrap; }
+  #Label-login { left: 38px; top: 73px; }
+  #Label-password { left: 38px; top: 123px; }
+
+  .field { left: 37px; width: 234px; height: 22px; background: #070404; border: 1px solid #7a6038; }
+  #Field-login { top: 91px; }
+  #Field-password { top: 139px; }
+  #Field-login-value { left: 10px; top: 5px; font-size: 11px; line-height: 1; letter-spacing: .12em; color: #efe6d2; white-space: nowrap; }
+  #Eye-button { left: 207px; top: 0; width: 25px; height: 20px; background: #0d0807; border-left: 1px solid #5c4628; }
+  #Eye-icon { left: 5px; top: 5px; width: 15px; height: 10px; }
+
+  #Button-login { left: 74px; top: 210px; width: 162px; height: 20px; }
+  #Button-plate { left: 0; top: 0; width: 162px; height: 20px; }
+  #Button-text { left: 0; top: 0; width: 162px; height: 20px; display: flex; align-items: center; justify-content: center;
+    font-size: 10.5px; line-height: 1; letter-spacing: .1em; color: #2a1505; white-space: nowrap; }
+
+  .link { left: 0; width: 308px; height: 12px; display: flex; justify-content: center; align-items: center;
+    font-size: 10.5px; line-height: 1; letter-spacing: .07em; color: #c6a066; text-shadow: 0 1px 1px #000; white-space: nowrap; }
+  #Link-forgot { top: 237px; }
+  #Link-offline { top: 261px; }
+  #Link-quit { top: 283px; }
 </style>
 </head>
 <body>
-  <main class="splash" data-name="Eador Adrageron - Login 1280x720">
-    <img class="background" src="img/background_exact.png" alt="Background" data-name="Background">
-    <img class="logo" src="img/logo_eador_adrageron@2x.png" alt="Eador Adrageron" data-name="Logo Eador Adrageron">
-  </main>
+<main id="Login-screen" aria-label="Eador Adrageron - Login 1280x720">
+  <img id="Background" class="abs" src="img/background_1920x1080.jpg" alt="Background">
+  <img id="Logo" class="abs" src="img/logo_eador_adrageron@2x.png" alt="Logo Eador Adrageron">
+
+  <section id="Login-panel" class="abs" aria-label="Login panel">
+    <img id="Panel-stone" class="abs" src="img/panel_stone@2x.png" alt="Panel stone">
+    <img id="Panel-frame" class="abs" src="img/panel_frame@2x.png" alt="Panel frame">
+
+    <div id="Title" class="abs">
+      <img id="Title-plate" class="abs" src="img/title_plate@2x.png" alt="Title plate">
+      <p id="Title-text" class="abs">Eador Adrageron</p>
+    </div>
+
+    <div id="Tabs" class="abs">
+      <p id="Tab-login" class="abs">Вход</p>
+      <p id="Tab-register" class="abs">Регистрация</p>
+      <div id="Tab-line-active" class="abs"></div>
+      <div id="Tab-line" class="abs"></div>
+    </div>
+
+    <p id="Label-login" class="abs label">Логин или почта</p>
+    <div id="Field-login" class="abs field">
+      <p id="Field-login-value" class="abs">Geranika</p>
+    </div>
+
+    <p id="Label-password" class="abs label">Пароль</p>
+    <div id="Field-password" class="abs field">
+      <div id="Eye-button" class="abs">
+        <svg id="Eye-icon" class="abs" viewBox="0 0 30 20" width="15" height="10"><path d="M2 10C6 4 10 2 15 2s9 2 13 8c-4 6-8 8-13 8S6 16 2 10z" fill="none" stroke="#c8a46a" stroke-width="2"/><circle cx="15" cy="10" r="4" fill="none" stroke="#c8a46a" stroke-width="2"/><line x1="5" y1="17" x2="25" y2="3" stroke="#c8a46a" stroke-width="2"/></svg>
+      </div>
+    </div>
+
+    <div id="Button-login" class="abs">
+      <img id="Button-plate" class="abs" src="img/button_plate@2x.png" alt="Button plate">
+      <p id="Button-text" class="abs">Войти</p>
+    </div>
+
+    <p id="Link-forgot" class="abs link">Забыли пароль?</p>
+    <p id="Link-offline" class="abs link">Одиночная игра без входа</p>
+    <p id="Link-quit" class="abs link">Выйти из игры</p>
+  </section>
+</main>
 </body>
 </html>
